@@ -1,44 +1,36 @@
-# Aulas_DataBases
+Exercício: Mapeamento e Integridade Referencial (SQL)
+Este repositório contém a resolução do exercício prático de Banco de Dados, focando em criação de tabelas, chaves estrangeiras e álgebra relacional.
 
-Este repositório contém exemplos de configuração e uso para diferentes bancos de dados, utilizando Docker e Docker Compose para facilitar o setup do ambiente de desenvolvimento.
+🚀 Tecnologias Utilizadas
+Docker (MySQL Container)
 
----
+DBeaver (Gerenciamento de Banco)
 
-## 🗂️ Estrutura do Projeto
+VS Code (Escrita do Script SQL)
 
-Cada banco de dados possui sua própria pasta, contendo:
+📌 Atividades Realizadas
+1. Mapeamento de Atributos
+Criação das tabelas Autores e Livros com os seguintes atributos:
 
-- `README.md`: Instruções detalhadas para subir o ambiente com Docker Compose.
-- `Exemplos.md`: Exemplos de queries básicas (CRUD, indexação, etc.).
-- `docker-compose.yml`: Arquivo de configuração para o Docker.
+Autores: id_autor (PK), nome.
 
----
+Livros: id (PK), titulo, isbn, ano_publicacao e autor_id (FK).
 
-## 💾 Bancos de Dados Disponíveis
+2. Integridade Referencial (Teste de Erro)
+Foi realizada uma tentativa de inserir um livro com um autor_id inexistente (ex: 999). O MySQL retornou o erro 1452 (23000), comprovando que a restrição de chave estrangeira impede dados órfãos e garante a integridade do banco.
 
-Navegue até a pasta do banco de dados de seu interesse para ver as instruções específicas de setup e uso.
+3. Álgebra Relacional (Simulação SQL)
+Foram executados comandos para validar as operações de:
 
-- 🐘 **[PostgreSQL](./Postgres/)** - Um poderoso banco de dados relacional open-source.
-- 🐬 **[MySQL](./Mysql/)** - O banco de dados relacional open-source mais popular do mundo.
-- 🍃 **[MongoDB](./MongoDB/)** - Um banco de dados NoSQL orientado a documentos.
-- 🕸️ **[Neo4j](./Neo4j/)** - Um banco de dados de grafos líder de mercado.
+Projeção: Seleção apenas da coluna titulo da tabela Livros.
 
-## 🧼 Resetando o ambiente
+Seleção: Filtro de livros publicados apenas após o ano de 2020.
+![alt text](image.png)
 
-Para resetar completamente o ambiente de um banco de dados específico (incluindo os dados), navegue até a pasta correspondente e execute:
+📂 Como rodar o projeto
+Certifique-se de que o container MySQL está rodando no Docker.
 
-```bash
-docker-compose down -v
-```
+Execute o script exercicio_biblioteca.sql via terminal ou DBeaver:
 
----
-
-## 📚 Conexão Externa
-
-Você pode conectar-se ao PostgreSQL via ferramentas como DBeaver, PgAdmin ou psql local usando:
-
-- **Host:** `localhost`
-- **Porta:** `5432`
-- **Usuário:** `admin123`
-- **Senha:** `admin123`
-- **Banco:** `auladb`
+PowerShell
+Get-Content exercicio_biblioteca.sql | docker exec -i mysql_server mysql -u root -proot AULADB -t

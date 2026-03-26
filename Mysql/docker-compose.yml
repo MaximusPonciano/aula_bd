@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   mysql:
-    build: ./mysql
+    build: .
     container_name: mysql_server
     ports:
       - "3306:3306"
@@ -10,7 +10,7 @@ services:
       - mysql_data:/var/lib/mysql
 
   mongodb:
-    build: ./MongoDB
+    build: ../MongoDB
     container_name: mongodb_server
     ports:
       - "27017:27017"
